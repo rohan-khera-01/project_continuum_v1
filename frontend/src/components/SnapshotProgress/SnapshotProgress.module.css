@@ -1,0 +1,301 @@
+/* ─── SnapshotProgress — Premium Animated Pipeline Console ─────────────── */
+
+/* Card base */
+.card {
+    position: relative;
+    background: rgba(10, 12, 24, 0.92);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 1rem;
+    backdrop-filter: blur(16px);
+    box-shadow:
+        0 0 0 1px rgba(99, 102, 241, 0.08),
+        0 8px 40px rgba(0, 0, 0, 0.45),
+        0 0 80px rgba(99, 102, 241, 0.06);
+    transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.cardError {
+    border-color: rgba(239, 68, 68, 0.4);
+    box-shadow:
+        0 8px 40px rgba(0, 0, 0, 0.45),
+        0 0 60px rgba(239, 68, 68, 0.12);
+}
+
+.cardDone {
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow:
+        0 8px 40px rgba(0, 0, 0, 0.45),
+        0 0 60px rgba(16, 185, 129, 0.15);
+}
+
+/* ── Top progress bar ── */
+.progressBar {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+}
+
+.progressBarFill {
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, #6366f1, #a78bfa, transparent);
+    animation: barSweep 1.8s ease-in-out infinite;
+    transform-origin: left;
+}
+
+@keyframes barSweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(350%);
+    }
+}
+
+/* ── Header ── */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.headerIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.headerIconActive {
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+}
+
+.headerIconDone {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+}
+
+.headerIconError {
+    background: rgba(239, 68, 68, 0.18);
+    color: #f87171;
+}
+
+.spinIcon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.headerTitle {
+    flex: 1;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.02em;
+}
+
+.elapsed {
+    font-size: 0.72rem;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+/* ── Steps scroll area ── */
+.stepsScroll {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    padding: 0.6rem 0;
+    max-height: 240px;
+    overflow-y: auto;
+    /* hide scrollbar */
+    scrollbar-width: none;
+}
+
+.stepsScroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Individual step row ── */
+.stepRow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.38rem 1rem;
+    transition: background 0.2s;
+}
+
+.stepRow:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.stepLatest {
+    background: rgba(99, 102, 241, 0.06);
+}
+
+.stepError .stepBadge {
+    background: rgba(239, 68, 68, 0.18) !important;
+    color: #f87171 !important;
+}
+
+/* ── Step badge (icon chip) ── */
+.stepBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    font-size: 10px;
+}
+
+.badge_init {
+    background: rgba(139, 92, 246, 0.2);
+    color: #c4b5fd;
+}
+
+.badge_scan {
+    background: rgba(14, 165, 233, 0.2);
+    color: #7dd3fc;
+}
+
+.badge_llm {
+    background: rgba(99, 102, 241, 0.25);
+    color: #a5b4fc;
+}
+
+.badge_git {
+    background: rgba(251, 146, 60, 0.2);
+    color: #fdba74;
+}
+
+.badge_combine {
+    background: rgba(168, 85, 247, 0.2);
+    color: #d8b4fe;
+}
+
+.badge_db {
+    background: rgba(20, 184, 166, 0.2);
+    color: #5eead4;
+}
+
+.badge_done {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+
+.badge_error {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+/* ── Step text ── */
+.stepBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 1px;
+}
+
+.stepLabel {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.28);
+    font-weight: 600;
+}
+
+.stepLatest .stepLabel {
+    color: rgba(165, 180, 252, 0.7);
+}
+
+.stepMessage {
+    font-size: 0.78rem;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stepLatest .stepMessage {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Right-side indicator ── */
+.stepEnd {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Pulsing active dot */
+.activeDot {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6366f1;
+    box-shadow: 0 0 8px #6366f1;
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.75);
+    }
+}
+
+.doneCheck {
+    color: rgba(52, 211, 153, 0.45);
+}
+
+/* ── Error box ── */
+.errorBox {
+    margin: 0 0.75rem 0.75rem;
+    padding: 0.6rem 0.75rem;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 8px;
+    color: #fca5a5;
+    font-size: 0.75rem;
+    font-family: var(--font-mono, monospace);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+/* ── Done glow overlay ── */
+.doneGlow {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+}

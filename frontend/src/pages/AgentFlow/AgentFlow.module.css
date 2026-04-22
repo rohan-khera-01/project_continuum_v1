@@ -1,0 +1,544 @@
+/* ═══════════════════════════════════════════════════
+   AgentFlow.module.css — 3-zone redesign
+   ═══════════════════════════════════════════════════ */
+
+/* ── Page shell ─────────────────────────────────────── */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 64px);   /* subtract nav height */
+    overflow: hidden;
+    background: transparent;
+}
+
+/* ── Top bar ─────────────────────────────────────────── */
+
+.topBar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.titleGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.pageTitle {
+    letter-spacing: -0.01em;
+}
+
+.searchWrapper {
+    flex: 1;
+    position: relative;
+    max-width: 360px;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+}
+
+.searchInput {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    padding: 6px 12px 6px 32px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    outline: none;
+    transition: border-color 150ms;
+}
+
+.searchInput::placeholder { color: rgba(255, 255, 255, 0.25); }
+
+.searchInput:focus { border-color: rgba(99, 102, 241, 0.5); }
+
+.exportBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 150ms, border-color 150ms;
+    flex-shrink: 0;
+}
+
+.exportBtn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Metrics bar ─────────────────────────────────────── */
+
+.metricsBar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 8px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.metricChip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.metricLabel {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.metricVal {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.metricDivider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 0 4px;
+}
+
+.providerPills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.providerPill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--provider-color, #94a3b8);
+    background: color-mix(in srgb, var(--provider-color, #94a3b8) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--provider-color, #94a3b8) 30%, transparent);
+    white-space: nowrap;
+}
+
+/* ── 2-column layout ─────────────────────────────────── */
+
+.layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* ── Left panel ──────────────────────────────────────── */
+
+.leftPanel {
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.leftPanel::-webkit-scrollbar { width: 4px; }
+.leftPanel::-webkit-scrollbar-track { background: transparent; }
+.leftPanel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+/* ── Project accordion ───────────────────────────────── */
+
+.projectAccordion {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.projectHeader {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background 120ms;
+}
+
+.projectHeader:hover { background: rgba(255, 255, 255, 0.04); }
+
+.projectName {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+}
+
+.projectCount {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── Run accordion ───────────────────────────────────── */
+
+.runGroup {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.runHeader {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 7px 14px 7px 22px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 120ms;
+}
+
+.runHeader:hover { background: rgba(255, 255, 255, 0.03); }
+
+.runLabel {
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 500;
+}
+
+.runMeta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.runFiles {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.runProviderPill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--provider-color, #94a3b8);
+    background: color-mix(in srgb, var(--provider-color, #94a3b8) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--provider-color, #94a3b8) 25%, transparent);
+}
+
+/* ── Entry row ───────────────────────────────────────── */
+
+.entryRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 14px 6px 30px;
+    background: transparent;
+    border: none;
+    border-left: 2px solid transparent;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 120ms, border-color 120ms;
+}
+
+.entryRow:hover { background: rgba(255, 255, 255, 0.04); }
+
+.entryRowActive {
+    border-left-color: #6366f1;
+    background: rgba(99, 102, 241, 0.08) !important;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.agentBadge {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.agentContext  { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+.agentCommit   { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+.agentFileTree { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+.agentProject  { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.agentDefault  { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.5); }
+
+.entryFile {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 10px;
+}
+
+.chunkBadge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0px 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: inherit;
+}
+
+.entryDuration {
+    flex-shrink: 0;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.25);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Right panel (detail) ────────────────────────────── */
+
+.rightPanel {
+    overflow-y: auto;
+    background: transparent;
+    padding: 0;
+}
+
+.rightPanel::-webkit-scrollbar { width: 4px; }
+.rightPanel::-webkit-scrollbar-track { background: transparent; }
+.rightPanel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+/* ── Detail panel ────────────────────────────────────── */
+
+.detailPanel {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detailHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detailTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.detailFilePath {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    word-break: break-all;
+}
+
+.detailMetrics {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.detailChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.detailProviderPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--provider-color, #94a3b8);
+    background: color-mix(in srgb, var(--provider-color, #94a3b8) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--provider-color, #94a3b8) 28%, transparent);
+}
+
+.detailModel {
+    font-weight: 400;
+    opacity: 0.65;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 10px;
+}
+
+.detailTimestamp {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.25);
+    margin-left: auto;
+}
+
+/* ── Collapsible prompt / response ───────────────────── */
+
+.collapsibleSection {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.collapsibleHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background 120ms;
+}
+
+.collapsibleHeader:hover { background: rgba(255, 255, 255, 0.06); }
+
+.collapsibleHint {
+    margin-left: auto;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.codeBlockWrapper {
+    position: relative;
+}
+
+.codeBlock {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.3);
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.copyBtn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    color: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 150ms, background 150ms;
+}
+
+.codeBlockWrapper:hover .copyBtn { opacity: 1; }
+.copyBtn:hover { background: rgba(255, 255, 255, 0.13); color: rgba(255, 255, 255, 0.8); }
+
+/* ── Empty / loading states ──────────────────────────── */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 48px 24px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 13px;
+    height: 100%;
+}
+
+.emptyHint {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.loadingState {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 48px 24px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 13px;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

@@ -1,0 +1,644 @@
+/* ═══════════════════════════════════════════════════════
+   SnapshotHistoryPanel.module.css
+   Full-width panel layout. Steps never truncate — they
+   wrap properly. ETA + elapsed shown side by side.
+   ═══════════════════════════════════════════════════════ */
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* ── Panel header ─────────────────────────────────────── */
+.panelHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.panelIcon {
+    color: rgba(99, 102, 241, 0.6);
+    flex-shrink: 0;
+}
+
+.panelTitle {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(255, 255, 255, 0.35);
+    flex: 1;
+}
+
+.countBadge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.empty {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.25);
+    font-style: italic;
+    padding: 0.25rem 0;
+}
+
+/* ── Card list ────────────────────────────────────────── */
+.cardList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ── Shared card shell ────────────────────────────────── */
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color 0.25s;
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.latestCard {
+    border-color: rgba(99, 102, 241, 0.22);
+    background: rgba(99, 102, 241, 0.03);
+}
+
+/* ── In-progress card extras ──────────────────────────── */
+.inProgressCard {
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.07);
+}
+
+.cardDone {
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.cardError {
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Sweep progress bar */
+.sweepBar {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+}
+
+.sweepFill {
+    height: 100%;
+    width: 33%;
+    background: linear-gradient(90deg, transparent, #6366f1, #a78bfa, transparent);
+    animation: sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes sweep {
+    0% {
+        transform: translateX(-140%);
+    }
+
+    100% {
+        transform: translateX(440%);
+    }
+}
+
+/* ── Card header row (for in-progress) ───────────────── */
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+}
+
+.statusChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 9px 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.chipActive {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+}
+
+.chipDone {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+.chipError {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+/* Elapsed + ETA group */
+.timerGroup {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.eta {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: rgba(165, 180, 252, 0.75);
+    /* visible indigo-lavender */
+    font-family: var(--font-mono, monospace);
+    white-space: nowrap;
+}
+
+.timerDivider {
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.elapsed {
+    font-size: 0.68rem;
+    font-family: var(--font-mono, monospace);
+    color: rgba(255, 255, 255, 0.22);
+    white-space: nowrap;
+}
+
+/* Cancel button — dismiss panel, backend keeps running */
+.cancelBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: all 130ms ease;
+    flex-shrink: 0;
+}
+
+.cancelBtn:hover {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+
+/* ══ Step stream ═══════════════════════════════════════════
+   Key design decisions:
+   - Fixed max-height with overflow-y: auto → scrollable
+   - NO overflow: hidden on row → text wraps naturally
+   - stepMsg does NOT use text-overflow: ellipsis → readable
+   ═══════════════════════════════════════════════════════ */
+.stepStream {
+    padding: 0.1rem 0.85rem 0.7rem;
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+.stepStream::-webkit-scrollbar {
+    width: 3px;
+}
+
+.stepStream::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.stepStream::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+}
+
+/* Individual step row */
+.stepRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 3px 0;
+}
+
+.stepRowActive .stepMsg {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Step badge (type indicator) */
+.stepBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 1px;
+    /* visual alignment with text */
+}
+
+.badge_init {
+    background: rgba(139, 92, 246, 0.18);
+    color: #c4b5fd;
+}
+
+.badge_scan {
+    background: rgba(14, 165, 233, 0.18);
+    color: #7dd3fc;
+}
+
+.badge_llm {
+    background: rgba(99, 102, 241, 0.22);
+    color: #a5b4fc;
+}
+
+.badge_git {
+    background: rgba(251, 146, 60, 0.18);
+    color: #fdba74;
+}
+
+.badge_combine {
+    background: rgba(168, 85, 247, 0.18);
+    color: #d8b4fe;
+}
+
+.badge_db {
+    background: rgba(20, 184, 166, 0.18);
+    color: #5eead4;
+}
+
+.badge_done {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+}
+
+.badge_error {
+    background: rgba(239, 68, 68, 0.18);
+    color: #f87171;
+}
+
+/* Step message — wraps, never truncates */
+.stepMsg {
+    font-size: 0.76rem;
+    font-family: var(--font-mono, monospace);
+    color: rgba(255, 255, 255, 0.35);
+    flex: 1;
+    min-width: 0;
+    line-height: 1.45;
+    word-break: break-word;
+    /* break long paths/filenames */
+}
+
+/* Active pulse dot */
+.pulseDot {
+    display: block;
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6366f1;
+    box-shadow: 0 0 6px #6366f1;
+    animation: pulse 1.1s ease-in-out infinite;
+    margin-top: 5px;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+/* Done checkmark */
+.doneCheck {
+    flex-shrink: 0;
+    color: rgba(52, 211, 153, 0.35);
+    margin-top: 3px;
+}
+
+/* Connecting placeholder */
+.waitingRow {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-family: var(--font-mono, monospace);
+    color: rgba(255, 255, 255, 0.25);
+    padding: 4px 0;
+}
+
+/* Error box */
+.errorBox {
+    margin: 0 0.85rem 0.7rem;
+    padding: 0.45rem 0.7rem;
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.18);
+    border-radius: 7px;
+    font-size: 0.72rem;
+    font-family: var(--font-mono, monospace);
+    color: #fca5a5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Done glow overlay */
+.doneGlow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 10px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.06), transparent 65%);
+}
+
+/* ── Spinner ──────────────────────────────────────────── */
+.spin {
+    animation: rotation 0.9s linear infinite;
+}
+
+@keyframes rotation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Collapsible snapshot card toggle ─────────────────── */
+.cardToggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    text-align: left;
+    transition: background 120ms;
+    border-radius: 10px;
+}
+
+.cardToggle:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.cardToggleLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.camIcon {
+    color: rgba(99, 102, 241, 0.55);
+    flex-shrink: 0;
+}
+
+.snapDate {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.latestBadge {
+    font-size: 0.58rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+    padding: 1px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.fileCount {
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.25);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ── Card body (expanded content) ─────────────────────── */
+.cardBody {
+    padding: 0 0.85rem 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    overflow: hidden;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.sLabel {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.sText {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+}
+
+.nextStep {
+    margin: 0;
+    padding: 0.45rem 0.7rem;
+    background: rgba(99, 102, 241, 0.07);
+    border-left: 2px solid rgba(99, 102, 241, 0.4);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: rgba(165, 180, 252, 0.8);
+    line-height: 1.5;
+}
+
+/* ── File list inside snapshot card ───────────────────── */
+.fileList {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.fileRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.25rem 0;
+    min-width: 0;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.fileRow svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.fileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+}
+
+.filePath {
+    font-size: 0.7rem;
+    font-family: var(--font-mono, monospace);
+    color: rgba(125, 211, 252, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fileSummaryText {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.3);
+    line-height: 1.4;
+}
+
+.moreFiles {
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.2);
+    font-style: italic;
+    padding: 2px 0;
+}
+
+/* ── Status badges on history cards ───────────────────── */
+.failedBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    padding: 1px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.pendingBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(251, 191, 36, 0.13);
+    color: #fcd34d;
+    padding: 1px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+/* Error message in expanded card body */
+.cardErrorMsg {
+    padding: 0.4rem 0.65rem;
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.18);
+    border-radius: 7px;
+    font-size: 0.72rem;
+    font-family: var(--font-mono, monospace);
+    color: #fca5a5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+/* Failed card tint */
+.failedCard {
+    border-color: rgba(239, 68, 68, 0.18);
+    background: rgba(239, 68, 68, 0.02);
+}
+
+/* Pending card tint */
+.pendingCard {
+    border-color: rgba(251, 191, 36, 0.15);
+    background: rgba(251, 191, 36, 0.02);
+}
+
+/* Interrupted badge — amber, distinct from generic "Failed" */
+.interruptedBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(251, 146, 60, 0.15);
+    color: #fb923c;
+    padding: 1px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.interruptedCard {
+    border-color: rgba(251, 146, 60, 0.18);
+    background: rgba(251, 146, 60, 0.02);
+}
+
+/* Retry button inside the interrupted card body */
+.retryBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid rgba(251, 146, 60, 0.3);
+    background: rgba(251, 146, 60, 0.1);
+    color: #fb923c;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+.retryBtn:hover {
+    background: rgba(251, 146, 60, 0.18);
+    border-color: rgba(251, 146, 60, 0.45);
+}

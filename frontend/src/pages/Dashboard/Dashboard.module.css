@@ -1,0 +1,236 @@
+.dashboard {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-16);
+}
+
+/* ── Unhealthy service banner ──────────────────────── */
+.errorBanner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-bottom: var(--space-4);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: var(--radius-lg, 10px);
+    font-size: 13px;
+    color: #fca5a5;
+    overflow: hidden;
+}
+
+/* ── Stats / Filter Bar ──────────────────────────── */
+.statsBar {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    padding: var(--space-1);
+    background: var(--color-bg-glass);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    width: fit-content;
+}
+
+.filterBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filterBtn:hover {
+    color: var(--color-text-secondary);
+}
+
+.filterActive {
+    color: var(--color-text-primary);
+    background: var(--color-bg-card);
+    box-shadow: var(--shadow-sm);
+}
+
+.filterLabel {}
+
+.filterCount {
+    padding: 1px 8px;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: var(--color-bg-glass);
+    border-radius: var(--radius-full);
+}
+
+.filterActive .filterCount {
+    color: var(--color-accent-indigo-light);
+    background: var(--color-accent-indigo-glow);
+}
+
+/* ── Content Layout ──────────────────────────────── */
+.content {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.mainArea {
+    min-width: 0;
+}
+
+.sidebar {
+    position: sticky;
+    top: 80px;
+}
+
+/* ── Project Grid ────────────────────────────────── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--space-4);
+}
+
+/* ── Empty & Loading States ──────────────────────── */
+.loadingState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-16);
+    color: var(--color-text-muted);
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-16);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.emptyState h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.emptyState p {
+    font-size: var(--font-size-sm);
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Delete confirmation dialog ───────────────────────────── */
+.deleteBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.deleteDialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 301;
+    width: 90%;
+    max-width: 400px;
+    background: rgba(14, 18, 35, 0.98);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 16px;
+    padding: 2rem 1.75rem 1.5rem;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 32px 80px rgba(0, 0, 0, 0.7),
+        0 0 60px rgba(239, 68, 68, 0.08);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.deleteIcon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 14px;
+    color: #f87171;
+    margin-bottom: 0.25rem;
+}
+
+.deleteDialog h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.deleteDialog p {
+    font-size: 0.83rem;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+    max-width: 320px;
+}
+
+.deleteNote {
+    font-size: 0.75rem !important;
+    color: rgba(52, 211, 153, 0.7) !important;
+    background: rgba(52, 211, 153, 0.06);
+    border: 1px solid rgba(52, 211, 153, 0.15);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+    text-align: left !important;
+}
+
+.deleteActions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    width: 100%;
+    justify-content: center;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .statsBar {
+        width: 100%;
+        overflow-x: auto;
+    }
+}
